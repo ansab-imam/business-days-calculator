@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Days Calculator</title>
+  <meta name="description" content="Count working days between two dates, or add and subtract business days to find a deadline, with your own weekend and holidays.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Business Days Calculator</h1>
+    <p>Count working days between two dates, or find the date N business days away. Everything runs in your browser.</p>
+  </header>
+
+  <main class="layout">
+    <form id="calc-form" class="panel" novalidate>
+      <section aria-labelledby="mode-heading">
+        <h2 id="mode-heading">What do you need?</h2>
+        <div class="segmented" role="radiogroup" aria-label="Mode">
+          <label><input type="radio" name="mode" value="count" checked> Count days between dates</label>
+          <label><input type="radio" name="mode" value="add"> Add or subtract days</label>
+        </div>
+
+        <div id="count-fields">
+          <div class="grid">
+            <label class="field"><span>Start date</span><input id="countStart" type="date"></label>
+            <label class="field"><span>End date</span><input id="countEnd" type="date"></label>
+          </div>
+          <label class="check"><input id="includeStart" type="checkbox" checked> Count the start date</label>
+          <label class="check"><input id="includeEnd" type="checkbox" checked> Count the end date</label>
+        </div>
+
+        <div id="add-fields" hidden>
+          <div class="grid">
+            <label class="field"><span>Start date</span><input id="addStart" type="date"></label>
+            <label class="field"><span>Direction</span>
+              <select id="direction">
+                <option value="1">Add (after the start date)</option>
+                <option value="-1">Subtract (before the start date)</option>
+              </select>
+            </label>
+            <label class="field"><span>Business days</span><input id="days" type="number" min="0" max="50000" step="1" inputmode="numeric"><small>The start date itself is not counted.</small></label>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="calendar-heading">
+        <h2 id="calendar-heading">Weekend and holidays</h2>
+        <div class="grid">
+          <label class="field"><span>Weekend</span><select id="weekend"></select><small>Weekends differ by country.</small></label>
+        </div>
+        <label class="field holidays-field"><span>Holidays <span class="optional">optional</span></span>
+          <textarea id="holidays" rows="6" spellcheck="false" placeholder="2026-12-25 Christmas Day"></textarea>
+          <small>One date per line as YYYY-MM-DD, followed by an optional name. Lines starting with # are ignored.</small>
+        </label>
+        <p id="holiday-status" class="muted" role="status"></p>
+        <ul id="holiday-errors" class="line-errors" hidden></ul>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="reset">Reset</button>
+      </div>
+    </form>
+
+    <aside class="panel results" aria-live="polite">
+      <p id="error" class="error" hidden></p>
+      <div id="output">
+        <section>
+          <h2 id="result-heading">Result</h2>
+          <p class="big" id="result-main"></p>
+          <p class="result-sub" id="result-sub"></p>
+          <dl class="stats">
+            <div><dt>Calendar days</dt><dd id="stat-calendar"></dd></div>
+            <div><dt>Weekend days skipped</dt><dd id="stat-weekend"></dd></div>
+            <div><dt>Holidays skipped</dt><dd id="stat-holidays"></dd></div>
+          </dl>
+          <p class="muted" id="calendar-note"></p>
+          <button type="button" class="btn" id="copy">Copy result</button>
+          <p id="copy-status" class="muted" role="status"></p>
+        </section>
+        <section>
+          <h3>Holidays skipped</h3>
+          <ul id="holiday-list" class="day-list"></ul>
+          <p id="holiday-none" class="none">No holidays in this range.</p>
+          <p id="weekend-holiday-note" class="muted"></p>
+          <h3>Weekend days skipped</h3>
+          <ul id="weekend-list" class="chips"></ul>
+          <p id="weekend-none" class="none">No weekend days in this range.</p>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <script src="businessdays.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

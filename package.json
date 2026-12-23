@@ -1,0 +1,16 @@
+{
+  "name": "business-days-calculator",
+  "version": "1.0.0",
+  "description": "Count working days between two dates, or add and subtract business days to find a deadline, with your own weekend and holidays.",
+  "type": "module",
+  "main": "businessdays.js",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ansab-imam/business-days-calculator.git"
+  },
+  "author": "ansab-imam",
+  "license": "MIT"
+}
